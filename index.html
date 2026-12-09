@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Recipe</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="container">
+        <header class="hero">
+            <div class="eyebrow">MY RECIPE</div>
+            <h1>My Recipe <span>♥</span></h1>
+            <p>
+                Colecționează, organizează și găsește rapid
+                rețetele tale preferate.
+            </p>
+            <div class="stats">
+                <strong id="recipeCount">0</strong>
+                <span>rețete salvate</span>
+            </div>
+        </header>
+
+        <!-- adaugarea retetelor -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DESCOPERĂ</span>
+                    <h2 id="formTitle">Adaugă o rețetă</h2>
+                </div>
+            </div>
+            <form id="recipeForm">
+                <input type="hidden" id="recipeId">
+                <div class="form-grid">
+                    <label class="wide">
+                        Denumirea rețetei *
+                        <input
+                            id="name"
+                            required
+                            maxlength="80"
+                            placeholder="Ex.: Clătite pufoase"
+                        >
+                    </label>
+                    <label>
+                        Categoria *
+
+                        <select id="category" required>
+                            <option value="">Alege categoria</option>
+                            <option>Mic dejun</option>
+                            <option>Prânz</option>
+                            <option>Cină</option>
+                            <option>Desert</option>
+                            <option>Gustări</option>
+                            <option>Băuturi</option>
+                        </select>
+                    </label>
+                    <label>
+                        Timp de preparare (minute)
+
+                        <input
+                            id="time"
+                            type="number"
+                            min="1"
+                            max="1440"
+                            placeholder="Ex.: 30"
+                        >
+                    </label>
+                    <label>
+                        Număr inițial de porții *
+
+                        <input
+                            id="servings"
+                            type="number"
+                            min="1"
+                            max="100"
+                            value="2"
+                            required
+                        >
+                    </label>
+
+                    <label class="wide">
+                        Ingrediente *
+
+                        <textarea
+                            id="ingredients"
+                            required
+                            rows="5"
+                            placeholder="Un ingredient pe rând, în formatul: ingredient | cantitate | unitate
+
+Exemple:
+Făină | 200 | g
+Lapte | 300 | ml
+Ouă | 2 | buc
+Zahăr | 50 | g"
+                        ></textarea>
+
+                        <small class="field-help">
+                            Scrie fiecare ingredient pe un rând,
+                            separând denumirea, cantitatea și unitatea
+                            cu semnul |. Cantitățile se vor recalcula
+                            automat în funcție de numărul de porții.
+                        </small>
+                    </label>
+
+                    <label class="wide">
+                        Mod de preparare *
+
+                        <textarea
+                            id="instructions"
+                            required
+                            rows="4"
+                            placeholder="Descrie pașii de preparare..."
+                        ></textarea>
+                    </label>
+
+                </div>
+
+                <div class="form-actions">
+                    <button
+                        class="primary"
+                        type="submit"
+                        id="saveButton"
+                    >
+                        ＋ Salvează rețeta
+                    </button>
+
+                    <button
+                        class="secondary hidden"
+                        type="button"
+                        id="cancelEdit"
+                    >
+                        Anulează
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Colecția de rețete -->
+        <section class="collection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">COLECȚIA TA</span>
+                    <h2>Rețetele mele</h2>
+                </div>
+            </div>
+
+            <div class="toolbar">
+
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="⌕ Caută după nume sau ingredient..."
+                >
+
+                <select id="filter">
+                    <option value="">Toate categoriile</option>
+                    <option>Mic dejun</option>
+                    <option>Prânz</option>
+                    <option>Cină</option>
+                    <option>Desert</option>
+                    <option>Gustări</option>
+                    <option>Băuturi</option>
+                </select>
+
+                <select id="sort">
+                    <option value="newest">Cele mai noi</option>
+                    <option value="name">Alfabetic</option>
+                    <option value="time">Timp de preparare</option>
+                </select>
+
+            </div>
+
+            <div id="recipeList" class="recipe-grid"></div>
+
+            <p id="emptyState" class="empty hidden">
+                Nu există rețete care să corespundă căutării.
+                Adaugă o rețetă sau schimbă filtrele.
+            </p>
+
+        </section>
+
+        <footer>
+            Creat cu drag pentru pasionații de gătit
+            <span>♥</span>
+        </footer>
+
+    </main>
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+</body>
+</html>
